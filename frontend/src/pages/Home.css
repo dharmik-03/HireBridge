@@ -1,0 +1,48 @@
+.container1 {
+    min-height: 28rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to right, #dbeafe, #eff6ff);
+    color: #1e3a5f;
+    padding: 30px;
+    text-align: center;
+}
+
+.container1 h1 {
+    font-size: 2.8rem;
+    font-weight: bold;
+}
+
+.container1 p {
+    font-size: 18px;
+    color: #475569;
+}
+
+.container2 {
+    min-height: 23rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #f8fafc;
+    padding: 35px;
+}
+
+.container2 .card {
+    border: 1px solid #dbe4ef;
+    border-radius: 10px;
+}
+
+.container3 {
+    min-height: 18rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #e0edff;
+    color: #1e3a5f;
+    padding: 25px;
+    text-align: center;
+}
