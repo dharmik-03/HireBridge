@@ -24,7 +24,7 @@ const JobDetails = () => {
 
     const [coverLetter, setCoverletter] = useState("")
     const [applying, setApplying] = useState(false)
-  
+
 
     const fetchJob = async () => {
 
@@ -54,7 +54,6 @@ const JobDetails = () => {
         return <Alert variant='danger'>{error}</Alert>
     }
 
-
     if (!job) {
         return <p>Job Not Found</p>
     }
@@ -67,7 +66,6 @@ const JobDetails = () => {
         }
 
         setApplying(true)
-       
 
         try {
             const response = await api.post("/applications/apply", {
@@ -75,14 +73,13 @@ const JobDetails = () => {
                 coverLetter
             })
 
+            toast.success("apply Successfull")
 
-                  toast.success("apply Successfull")
-            
         } catch (error) {
             console.log(error.response?.data)
 
             toast.error("failed to apply")
-            
+
         } finally {
             setApplying(false)
         }
@@ -91,74 +88,92 @@ const JobDetails = () => {
     return (
         <>
 
-            <Container>
+            <Container className="py-4">
 
+                <Button
+                    as={Link}
+                    to="/jobs"
+                    variant="outline-primary"
+                    className="mb-3"
+                >
+                    Back To Jobs
+                </Button>
 
-                <Button as={Link} to="/jobs">back To Jobs</Button>
-
-
-
-                <Card>
-
+                <Card className="p-3 p-md-4 shadow-sm">
 
                     <h2>{job.title}</h2>
 
                     <hr />
 
-                    <p>Location : {job.location}</p>
+                    <p className="mb-2">Location : {job.location}</p>
 
-                    <p>Salary : ₹{job.salary}</p>
+                    <p className="mb-2">Salary : ₹{job.salary}</p>
 
-                    <p>Experience : {job.experience}</p>
+                    <p className="mb-2">Experience : {job.experience}</p>
 
-                    <p>Job Type : {job.jobType}</p>
+                    <p className="mb-2">Job Type : {job.jobType}</p>
 
-                    <p>Vacancies : {job.vacancies}</p>
+                    <p className="mb-2">Vacancies : {job.vacancies}</p>
 
-                    <p>Status : {job.status}</p>
-
+                    <p className="mb-2">Status : {job.status}</p>
 
                     <hr />
 
-                    <h4>job Description :</h4>
+                    <h4 className="mb-3">Job Description :</h4>
+
                     <p>{job.description}</p>
 
-                    <h4>Required Skills</h4>
+                    <h4 className="mt-3">Required Skills</h4>
 
                     <ul>
                         {job.skills?.map((skill, index) => (
 
                             <li key={index}>
                                 {skill}
-
                             </li>
+
                         ))}
                     </ul>
-
-
-
 
 
                     {(!user || user.role === "candidate") && (
                         <>
 
-                            {user && (
-                                <Form.Group>
+                            <hr />
 
+                            {user && (
+                                <Form.Group className="mb-3">
 
                                     <Form.Label>Cover Letter</Form.Label>
 
-                                    <Form.Control as="textarea" rows={4} value={coverLetter} onChange={(e) => setCoverletter(e.target.value)} placeholder='Enter Cover Letter' />
+                                    <Form.Control
+                                        as="textarea"
+                                        rows={4}
+                                        value={coverLetter}
+                                        onChange={(e) => setCoverletter(e.target.value)}
+                                        placeholder='Enter Cover Letter'
+                                    />
+
                                 </Form.Group>
                             )}
 
-
-                            <Button onClick={handleApply} disabled={applying}>{applying ? "Applying...":"Apply Now"}</Button>
+                            <div>
+                                <Button
+                                    onClick={handleApply}
+                                    disabled={applying}
+                                    className="px-4"
+                                >
+                                    {applying ? "Applying..." : "Apply Now"}
+                                </Button>
+                            </div>
 
                         </>
                     )}
+
                 </Card>
+
             </Container>
+
         </>
     )
 }
